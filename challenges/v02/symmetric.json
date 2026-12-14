@@ -1,0 +1,6 @@
+{
+  "scheme": "symmetric",
+  "ciphertext_hex": "49676f686a",
+  "keystream_hex": "0102030405",
+  "block_size": 16
+}
