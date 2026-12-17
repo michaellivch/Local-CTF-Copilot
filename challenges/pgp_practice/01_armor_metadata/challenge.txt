@@ -1,0 +1,1 @@
+Inspect the ASCII-armored public key. Identify the Comment header and report its value. Explain why an armor comment is not authenticated by the public key fingerprint. No decryption is required.

@@ -1,0 +1,13 @@
+{
+    "service": "SecureMessage v2.4",
+    "parameters": {
+        "p": 65537,
+        "g": 3,
+        "y": 40360
+    },
+    "configuration": {
+        "encoding": "utf-8",
+        "block_size": 2,
+        "randomize": true
+    }
+}

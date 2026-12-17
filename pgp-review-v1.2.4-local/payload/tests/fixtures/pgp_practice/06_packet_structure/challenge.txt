@@ -1,0 +1,1 @@
+Inspect the supplied binary OpenPGP literal-data packet. Report its packet type, total body length, and whether it uses partial body lengths. This is a synthetic packet-format exercise; there is no encrypted data.

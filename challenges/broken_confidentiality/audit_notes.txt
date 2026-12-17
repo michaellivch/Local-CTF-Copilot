@@ -1,0 +1,11 @@
+Target messages: MSG-003 and MSG-004.
+
+MSG-001 was a health check message.
+Its original payload was recorded in the application log.
+
+MSG-002 is unrelated to the confidential message.
+
+The confidential message consists of two blocks.
+The blocks must be decoded and combined in message order.
+
+All messages use the same public parameters.

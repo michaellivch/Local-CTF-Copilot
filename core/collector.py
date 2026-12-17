@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-SUPPORTED_EXTENSIONS = {'.json', '.txt'}
+SUPPORTED_EXTENSIONS = {'.json', '.txt', '.log'}
 
 
 def collect_file(path: Path) -> dict:
@@ -10,7 +10,12 @@ def collect_file(path: Path) -> dict:
         raise ValueError(f'Unsupported file type: {suffix}')
     content = path.read_text(encoding='utf-8')
     if suffix == '.json':
-        content = json.loads(content)
+        if not content.strip():
+            raise ValueError(f'{path}: empty JSON file. Save the file before running analysis.')
+        try:
+            content = json.loads(content)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f'{path}: invalid JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}') from exc
     return {'source': str(path), 'file_type': suffix, 'content': content}
 
 

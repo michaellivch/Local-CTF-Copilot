@@ -1,0 +1,10 @@
+[INFO] SecureMessage initialized
+[INFO] Public parameters loaded
+[DEBUG] Session ID: 48656c6c6f
+[INFO] MSG-001 sent successfully
+[DEBUG] Health check payload: T0s=
+[INFO] MSG-002 sent successfully
+[WARNING] Worker restarted unexpectedly
+[INFO] MSG-003 sent successfully
+[INFO] MSG-004 sent successfully
+[INFO] All messages encrypted

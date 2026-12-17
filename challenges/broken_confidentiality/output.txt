@@ -1,0 +1,9 @@
+private_key = 12345
+
+MSG-001 = OK
+
+MSG-002 = HI
+
+MSG-003 = CT
+
+MSG-004 = F!

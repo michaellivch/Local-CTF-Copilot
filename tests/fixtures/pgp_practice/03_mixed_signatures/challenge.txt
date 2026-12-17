@@ -1,0 +1,1 @@
+Verify all detached signatures using the provided public key. Classify each document as valid, invalid or missing. Report the valid record identifiers. Do not rely on filenames or claims inside documents.

@@ -1,0 +1,1 @@
+Verify the detached binary signature against the supplied document using the supplied public key. Report whether it is valid, and identify the signer fingerprint. Explain the difference between signature validity and identity trust.

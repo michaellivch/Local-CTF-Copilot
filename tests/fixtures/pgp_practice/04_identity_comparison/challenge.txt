@@ -1,0 +1,1 @@
+Two public keys claim the same User ID. The reference fingerprint was provided by the fictional course administrator in reference.txt. Identify the matching public key, and explain why a matching name or email alone is insufficient.

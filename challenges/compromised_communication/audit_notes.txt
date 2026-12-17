@@ -1,0 +1,13 @@
+Target: MSG-001
+
+The message contains confidential information.
+
+Both public keys were generated on the same device.
+
+The messages were converted from UTF-8 bytes
+to big-endian integers before encryption.
+
+No padding scheme was used.
+
+Recover the original message and explain
+the weakness in the key generation process.

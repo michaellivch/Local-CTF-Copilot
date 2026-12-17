@@ -1,0 +1,2 @@
+Target: MSG-001
+Both public keys were generated on the same device.

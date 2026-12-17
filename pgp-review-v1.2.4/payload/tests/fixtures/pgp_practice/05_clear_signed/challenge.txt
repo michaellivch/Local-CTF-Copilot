@@ -1,0 +1,1 @@
+Check the two clear-signed documents using the supplied public key. Determine which message is intact and which has been modified. Report the intact record identifier.

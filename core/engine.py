@@ -7,6 +7,8 @@ import tempfile
 import os
 import signal
 from solvers import symmetric
+from core.solver_inputs import load_inputs
+from analyzers.project import inspect_project
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY = {'rsa': ('rsa_autosolver.py', '--save'),
@@ -40,22 +42,23 @@ def detect(obj):
 
 
 def run(paths, method='auto', profile='fast', timeout=30):
-    files = [Path(p).resolve(strict=True) for p in paths]
-    for path in files:
-        if not path.is_file() or path.suffix.lower() not in ('.json','.txt'):
-            raise ValueError('Provide local JSON or TXT files only')
-        if path.stat().st_size > 5_000_000:
-            raise ValueError('Input exceeds 5 MB limit')
-    objects = [json.loads(p.read_text(encoding='utf-8')) for p in files if p.suffix.lower()=='.json']
-    candidates = sorted({m for obj in objects for m in detect(obj)})
+    files, inventory, ignored = load_inputs(paths)
+    objects = [f['content'] for f in inventory if f['file_type'] == '.json']
+    project = inspect_project(inventory)
+    candidates = sorted(set(project['candidates']) | {m for obj in objects for m in detect(obj)})
+    report = {'inputs':[f['source'] for f in inventory], 'solver_inputs':[str(p) for p in files],
+              'profile':profile, 'candidates':candidates, 'analysis_only_inputs':ignored,
+              'project_analysis':project}
     if method == 'auto':
         if len(candidates) != 1:
-            return {'status':'needs_method','candidates':candidates,'note':'Choose --method explicitly; classification is heuristic.'}
+            return {**report,'status':'needs_method','note':'Choose --method explicitly; classification is heuristic.'}
         method = candidates[0]
-    report = {'method':method,'inputs':[str(p) for p in files], 'profile':profile}
+    report['method'] = method
+    if not files:
+        return {**report,'status':'invalid_input','error':'No JSON or TXT solver input; logs are analysis only.'}
     if method == 'symmetric':
         if len(files)!=1 or len(objects)!=1:
-            raise ValueError('Symmetric mode needs one JSON object')
+            return {**report,'status':'invalid_input','error':'Symmetric mode needs one JSON object; select the relevant file explicitly.'}
         try:
             report.update(status='completed', results=symmetric.solve(objects[0]))
         except (KeyError, TypeError, ValueError) as exc:
@@ -80,5 +83,5 @@ def run(paths, method='auto', profile='fast', timeout=30):
         report.update(status='completed' if proc.returncode==0 else 'solver_exit', exit_code=proc.returncode,stdout=stdout,stderr=stderr)
         if output.exists():
             report['results']=json.loads(output.read_text(encoding='utf-8'))
-        report['note']='Solver candidates require independent verification; completed does not mean solved.'
+        report['note']='Solver candidates require independent verification; completed does not mean solved. Files are passed separately without inferred key or message associations.'
     return report
